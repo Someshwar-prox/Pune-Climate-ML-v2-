@@ -211,7 +211,7 @@ export default function Engine() {
                         <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#1c5535', marginBottom: '8px' }}>Recommendations</h4>
                         {effectiveResult.recommendations.map((rec, i) => (
                           <div key={i} style={{ padding: '8px 12px', marginBottom: '6px', background: '#fffcf6', border: '1px solid rgba(40,34,26,0.18)', borderRadius: '6px', fontSize: '13px' }}>
-                            <b>{rec.title || `Recommendation ${i + 1}`}</b>
+                            <b>{rec.action || rec.title || `Recommendation ${i + 1}`}</b>
                             {rec.description && <p style={{ margin: '4px 0 0', color: '#4a5a55' }}>{rec.description}</p>}
                             {rec.impact !== undefined && <span style={{ fontSize: '11px', color: '#1f6b44' }}> Impact: {rec.impact}</span>}
                           </div>
