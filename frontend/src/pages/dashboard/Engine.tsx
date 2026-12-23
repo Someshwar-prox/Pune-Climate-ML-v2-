@@ -5,6 +5,7 @@ import DataGate from '../../components/DataGate';
 import { DemoBadge, EmptyState, MetricCard, PageHeader, Panel, Pill } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
 import { usePlan } from '../../state/PlanContext';
+import { WARDS } from '../../config';
 import { scoreProposal, type ScoreResult } from '../../services/climateApi';
 import AssistantChat from '../../components/AssistantChat';
 import EngineMap from '../../components/EngineMap';
@@ -56,11 +57,6 @@ export default function Engine() {
   const effectiveResult = scoreResult ?? result;
   const selected = selectedWard ? scores[String(selectedWard)] : null;
 
-  const sortedWards = useMemo(() => {
-    return Object.entries(scores)
-      .map(([ward, s]) => ({ ward: Number(ward), ...s }))
-      .sort((a, b) => (a.impact ?? 999) - (b.impact ?? 999));
-  }, [scores]);
 
   // Summary cards computed from the measured ward scores, never hardcoded.
   const summary = useMemo(() => {
@@ -169,7 +165,7 @@ export default function Engine() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <label style={{ fontSize: '12px', color: '#4a5a55', fontWeight: 600 }}>Ward</label>
                     <select value={scoreWard} onChange={(e) => setScoreWard(Number(e.target.value))} style={{ padding: '8px', border: '1px solid rgba(40,34,26,0.18)', borderRadius: '6px', background: '#fffcf6', color: '#1b2a26' }}>
-                      {sortedWards.map((w) => <option key={w.ward} value={w.ward}>Ward {w.ward}</option>)}
+                      {WARDS.map((w) => <option key={w.value} value={w.value}>{w.label}</option>)}
                     </select>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
