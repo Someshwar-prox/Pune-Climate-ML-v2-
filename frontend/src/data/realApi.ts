@@ -48,8 +48,7 @@ export const getWards = async (): Promise<any[]> => {
     built_pct: s.built_pct,
     veg_pct: s.veg_pct,
     night_lst: s.night_lst,
-    col: 0,
-    row: 0,
+    ...wardGridPos(Number(ward)),
   }));
 };
 
@@ -149,6 +148,11 @@ export const getAirSeries = async () => {
 };
 
 // Flood areas from real ward scores
+/** Tile grid for the ward maps. 41 wards fit a 7 x 6 grid, ordered by ward number. */
+export const GRID_COLS = 7;
+export const GRID_ROWS = 6;
+export const wardGridPos = (ward: number) => ({ col: (ward - 1) % GRID_COLS, row: Math.floor((ward - 1) / GRID_COLS) });
+
 export const getFloodAreas = async (): Promise<any[]> => {
   const scores = await loadWardScores();
   return Object.entries(scores).map(([ward, s]: [string, any]) => ({
@@ -158,8 +162,7 @@ export const getFloodAreas = async (): Promise<any[]> => {
     pavedPct: Math.round(s.built_pct ?? 0),
     action: s.flood >= 50 ? 'Reduce impervious cover' : 'Monitor',
     wardId: `ward-${ward}`,
-    col: 0,
-    row: 0,
+    ...wardGridPos(Number(ward)),
     flood_score: s.flood,
     impact: s.impact,
   }));
