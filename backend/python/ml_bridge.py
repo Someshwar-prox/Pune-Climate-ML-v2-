@@ -581,6 +581,10 @@ def _run_scoring(request: Dict[str, Any]) -> Dict[str, Any]:
     }
 
     ledger = _canopy_ledger(ring, geom.area_m2, ward_no=ward_no if isinstance(ward_no, int) else (int(ward_no) if ward_no is not None else None))
+    # Without a drawn site, the ledger covers the whole ward's census, not this
+    # plot. Tag it so recommendations do not quote ward tree counts as site figures.
+    if ledger is not None:
+        ledger["scope"] = "site" if request.get("geometry") else "ward"
 
     result = S.score_project(v.site, indicators, region, materials_table, ledger=ledger)
     recs = RecommendationEngine().build_recommendations(

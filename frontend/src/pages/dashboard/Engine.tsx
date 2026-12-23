@@ -198,7 +198,7 @@ export default function Engine() {
                         <div key={k} style={{ padding: '8px 12px', background: '#fffcf6', border: '1px solid rgba(40,34,26,0.18)', borderRadius: '6px', minWidth: '100px' }}>
                           <div style={{ fontSize: '11px', color: '#4a5a55', textTransform: 'capitalize' }}>{k}</div>
                           <div style={{ fontSize: '18px', fontWeight: 700, color: '#1b2a26' }}>{v.score ?? 'N/A'}</div>
-                          <div style={{ fontSize: '10px', color: v.status === 'UNAVAILABLE' ? '#a8371f' : '#1f6b44' }}>{v.status ?? ''}</div>
+                          <div style={{ fontSize: '10px', color: v.status === 'UNAVAILABLE' ? '#a8371f' : '#1f6b44' }}>{v.status === 'OK' ? 'measured' : (v.status ?? '')}</div>
                         </div>
                       ))}
                     </div>
