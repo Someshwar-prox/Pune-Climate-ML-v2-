@@ -205,3 +205,13 @@ tr.is-sel td { background: rgba(46, 125, 79, 0.08); }
 .detail { display: grid; gap: 12px; justify-items: start; }
 .detail .mlist { width: 100%; }
 .plansum { display: grid; gap: 12px; }
+
+/* Data tables: sticky header, scrollable body, search, sort and pager */
+.table-wrap--scroll { max-height: 520px; overflow: auto; }
+.table-wrap--scroll thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); }
+.dtable { display: grid; gap: 12px; }
+.dtable__controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dtable__search input { min-width: 220px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font: inherit; }
+.dtable__pager { display: flex; justify-content: flex-end; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sortbtn { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.sortbtn:focus-visible { outline: 2px solid var(--leaf-deep); outline-offset: 2px; }
