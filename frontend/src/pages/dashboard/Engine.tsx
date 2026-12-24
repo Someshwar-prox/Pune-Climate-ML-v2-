@@ -5,6 +5,7 @@ import DataGate from '../../components/DataGate';
 import { DemoBadge, EmptyState, MetricCard, PageHeader, Panel, Pill } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
 import { usePlan } from '../../state/PlanContext';
+import { useSessionState } from '../../lib/useSessionState';
 import { scoreProposal, type ScoreResult } from '../../services/climateApi';
 import AssistantChat from '../../components/AssistantChat';
 import EngineMap from '../../components/EngineMap';
@@ -44,11 +45,11 @@ export default function Engine() {
   const { result } = usePlan();
   const [selectedWard, setSelectedWard] = useState<number | null>(null);
   // Scoring form state
-  const [scoreWard, setScoreWard] = useState<number>(12);
-  const [builtUp, setBuiltUp] = useState<number>(2000);
-  const [plotArea, setPlotArea] = useState<number>(4000);
+  const [scoreWard, setScoreWard] = useSessionState<number>('dishadharti.engine.ward', 12);
+  const [builtUp, setBuiltUp] = useSessionState<number>('dishadharti.engine.builtUp', 2000);
+  const [plotArea, setPlotArea] = useSessionState<number>('dishadharti.engine.plot', 4000);
   const [scoring, setScoring] = useState(false);
-  const [scoreResult, setScoreResult] = useState<ScoreResult | null>(null);
+  const [scoreResult, setScoreResult] = useSessionState<ScoreResult | null>('dishadharti.engine.result', null);
   const [scoreError, setScoreError] = useState<string | null>(null);
 
   const scores = state.data ?? {};
@@ -232,7 +233,7 @@ export default function Engine() {
             {/* AI Assistant — same Disha conversation used on Evaluate a plan */}
             <div style={{ marginTop: '16px' }}>
               <Panel title="Climate Assistant" note="Free conversation. Disha knows the measured ward table and, once a proposal is scored, its computed assessment — nothing else. She never invents numbers.">
-                <AssistantChat assessment={effectiveResult} maxHeight={260} />
+                <AssistantChat assessment={effectiveResult} maxHeight={260} storageKey="dishadharti.chat.engine" />
               </Panel>
             </div>
           </>
