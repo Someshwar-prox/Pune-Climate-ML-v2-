@@ -5,6 +5,7 @@ import type { DataColumn } from '../../components/DataTable';
 import { ConceptMap, BarRow, heatColor, greenColor } from '../../components/charts/Visuals';
 import { EmptyState, PageHeader, Panel, Pill, Segmented } from '../../components/ui';
 import { getWards } from '../../data/api';
+import { GRID_COLS, GRID_ROWS } from '../../data/realApi';
 import { useAsync } from '../../lib/useAsync';
 import type { Priority } from '../../types';
 
@@ -68,8 +69,13 @@ export default function Heat() {
 
   const rows = useMemo(() => {
     const w = state.data ?? [];
-    return filter === 'all' ? w : w.filter((x) => safePriority(x.priority) === filter);
+return filter === 'all' ? w : w.filter((x) => safePriority(x.priority) === filter);
   }, [state.data, filter]);
+
+  // Pick a default ward once. Filters only change what is listed, never the selection.
+  useEffect(() => {
+    if (selected == null && wards.length > 0) setSelected(wards[0].id);
+  }, [wards, selected]);
 
   const selectedWard = useMemo(() => wards.find((w) => w.id === selected) ?? null, [wards, selected]);
 
@@ -109,6 +115,8 @@ export default function Heat() {
               <div className="two-col two-col--map">
                 <Panel title={measure === 'temp' ? 'Night LST by ward (°C)' : 'Vegetation share by ward (%)'}>
                   <ConceptMap
+                    cols={GRID_COLS}
+                    rows={GRID_ROWS}
                     ariaLabel="Ward tiles. Select a ward to see details."
                     selectedId={selected}
                     onSelect={setSelected}
