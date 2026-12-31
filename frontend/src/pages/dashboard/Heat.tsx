@@ -118,14 +118,14 @@ export default function Heat() {
                       display: measure === 'temp' ? `${safeTemp(w.tempC).toFixed(1)}°C` : `${safeCanopy(w.canopyPct)}%`,
                       color: measure === 'temp'
                         ? heatColor(safeTemp(w.tempC), 15, 25)
-                        : greenColor(safeCanopy(w.canopyPct), 0, 60),
+                        : greenColor(safeCanopy(w.canopyPct), 0, 100),
                       col: safeNum(w.col),
                       row: safeNum(w.row),
                       hidden: !rows.some((r) => r.id === w.id),
                       darkText: measure === 'temp' ? safeTemp(w.tempC) < 39 : safeCanopy(w.canopyPct) < 18,
                     }))}
                   />
-                  <p className="legend"><span className="legend__ramp" data-measure={measure} />{measure === 'temp' ? 'Cooler (15°C) to hotter (25°C), night LST' : 'Less cover (0%) to 60% or more cover, satellite'}</p>
+<p className="legend"><span className="legend__ramp" data-measure={measure} />{measure === 'temp' ? 'Cooler (15°C) to hotter (25°C), night LST' : 'Less cover (0%) to more cover (100%), satellite'}</p>
                 </Panel>
 
                 <Panel title={sel ? sel.name : 'Ward details'}>
@@ -134,7 +134,7 @@ export default function Heat() {
                       <Pill tone={safePriority(sel.priority)} />
                       <dl className="mlist">
                         <div><dt>Night LST</dt><dd>{safeTemp(sel.tempC).toFixed(1)}°C</dd></div>
-                        <div><dt>Against city average ({CITY_AVG_TEMP.toFixed(1)}°C)</dt><dd>{fmtGap(safeTemp(sel.tempC) - CITY_AVG_TEMP)}C</dd></div>
+<div><dt>Against city average ({CITY_AVG_TEMP.toFixed(1)}°C)</dt><dd>{fmtGap(safeTemp(sel.tempC) - CITY_AVG_TEMP)}C</dd></div>
                         <div><dt>Vegetation</dt><dd>{safeCanopy(sel.canopyPct)}%</dd></div>
                       </dl>
                       <p className="note">Hotter wards with low vegetation are usually the strongest candidates for planting and cool roofs.</p>
