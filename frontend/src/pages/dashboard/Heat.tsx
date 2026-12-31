@@ -183,7 +183,7 @@ return filter === 'all' ? w : w.filter((x) => safePriority(x.priority) === filte
                     },
                     { key: 'gap', label: 'vs city average', numeric: true, sortValue: (w) => safeTemp(w.tempC) - CITY_AVG_TEMP, render: (w) => fmtGap(safeTemp(w.tempC) - CITY_AVG_TEMP) },
                     { key: 'canopy', label: 'Vegetation', numeric: true, sortValue: (w) => safeCanopy(w.canopyPct), render: (w) => `${safeCanopy(w.canopyPct)}%` },
-                    { key: 'priority', label: 'Priority', sortValue: (w) => ({ high: 0, med: 1, low: 2 })[safePriority(w.priority)], render: (w) => <Pill tone={safePriority(w.priority)} /> },
+                    { key: 'priority', label: 'Priority', firstDir: 'asc', sortValue: (w) => ({ high: 0, med: 1, low: 2 })[safePriority(w.priority)], render: (w) => <Pill tone={safePriority(w.priority)} /> },
                   ] as DataColumn<Ward>[]}
                 />
               </Panel>

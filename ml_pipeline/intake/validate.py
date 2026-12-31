@@ -17,6 +17,7 @@ Two rules this module enforces:
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -213,6 +214,9 @@ def validate_submission(
         except (TypeError, ValueError):
             res.add_error(f"{key}_not_numeric", f"{key} must be a number, got {v!r}", key)
             return None
+        if isinstance(v, bool) or not math.isfinite(f):
+            res.add_error(f"{key}_not_numeric", f"{key} must be a finite number, got {v!r}", key)
+            return None
         if f < minimum:
             res.add_error(f"{key}_negative", f"{key} must be >= {minimum}, got {f}", key)
             return None
@@ -309,6 +313,10 @@ def validate_submission(
             except (TypeError, ValueError):
                 res.add_error("material_quantity_invalid",
                               f"materials[{i}] ({name}) quantity is not a number.", "materials")
+                continue
+            if isinstance(qty, bool) or not math.isfinite(qty_f):
+                res.add_error("material_quantity_invalid",
+                              f"materials[{i}] ({name}) quantity is not a finite number.", "materials")
                 continue
             if qty_f < 0:
                 res.add_error("material_quantity_negative",

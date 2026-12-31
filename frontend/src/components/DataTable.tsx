@@ -7,6 +7,8 @@ export interface DataColumn<T> {
   numeric?: boolean;
   /** Value used for sorting. Omit for columns that cannot be sorted. */
   sortValue?: (row: T) => number | string;
+  /** Direction on first click of this column. Defaults: desc for numeric, asc for text. */
+  firstDir?: 'asc' | 'desc';
   render: (row: T) => ReactNode;
 }
 
@@ -68,7 +70,9 @@ export default function DataTable<T>({
     if (key === sortKey) setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
     else {
       setSortKey(key);
-      setSortDir('desc');
+      const col = columns.find((c) => c.key === key);
+      const firstValue = col?.sortValue && rows.length > 0 ? col.sortValue(rows[0]) : undefined;
+      setSortDir(col?.firstDir ?? (typeof firstValue === 'string' ? 'asc' : 'desc'));
     }
     setPage(0);
   };
@@ -94,7 +98,7 @@ export default function DataTable<T>({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="note">{emptyText}</p>
+        <p className="note">{query.trim() ? 'No rows match your search.' : emptyText}</p>
       ) : (
         <div className="table-wrap table-wrap--scroll">
           <table>

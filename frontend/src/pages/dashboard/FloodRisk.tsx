@@ -144,7 +144,7 @@ export default function FloodRisk() {
                   emptyText="No areas match this filter."
                   columns={[
                     { key: 'ward', label: 'Ward', sortValue: (a) => a.name, render: (a) => <button type="button" className="linkbtn" onClick={() => setSelected(a.id)}>{a.name}</button> },
-                    { key: 'risk', label: 'Risk', sortValue: (a) => ({ high: 0, med: 1, low: 2 })[a.risk], render: (a) => <Pill tone={a.risk} /> },
+                    { key: 'risk', label: 'Risk', firstDir: 'asc', sortValue: (a) => ({ high: 0, med: 1, low: 2 })[a.risk], render: (a) => <Pill tone={a.risk} /> },
                     { key: 'flood', label: 'Flood factor', numeric: true, sortValue: (a) => a.flood_score ?? -1, render: (a) => (a.flood_score != null ? a.flood_score : '—') },
                     { key: 'built', label: 'Built-up', numeric: true, sortValue: (a) => a.pavedPct, render: (a) => `${a.pavedPct}%` },
                     { key: 'exposure', label: `Exposure at ${rain} mm/h`, numeric: true, sortValue: (a) => exposureShare(a, rain), render: (a) => `${Math.round(exposureShare(a, rain) * 100)}%` },
